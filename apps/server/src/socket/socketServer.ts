@@ -1,14 +1,14 @@
 import type { Server as HttpServer } from 'node:http';
 
 import { Server } from 'socket.io';
-
-import { env } from '../config/env.js';
 import type {
   ClientToServerEvents,
   InterServerEvents,
   ServerToClientEvents,
   SocketData,
-} from '../types/socket.js';
+} from '@syncstream/shared';
+
+import { env } from '../config/env.js';
 
 export type SyncStreamSocketServer = Server<
   ClientToServerEvents,

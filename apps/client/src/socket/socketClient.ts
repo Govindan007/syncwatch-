@@ -1,7 +1,7 @@
 import { io, type Socket } from 'socket.io-client';
+import type { ClientToServerEvents, ServerToClientEvents } from '@syncstream/shared';
 
 import { clientEnv } from '../config/env';
-import type { ClientToServerEvents, ServerToClientEvents } from '../types/socket';
 
 let socket: Socket<ServerToClientEvents, ClientToServerEvents> | null = null;
 

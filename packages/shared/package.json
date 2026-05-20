@@ -10,17 +10,21 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./constants/socketEvents": {
-      "types": "./dist/constants/socketEvents.d.ts",
-      "default": "./dist/constants/socketEvents.js"
+    "./api": {
+      "types": "./dist/api/index.d.ts",
+      "default": "./dist/api/index.js"
     },
-    "./types/playback": {
-      "types": "./dist/types/playback.d.ts",
-      "default": "./dist/types/playback.js"
+    "./room": {
+      "types": "./dist/room/index.d.ts",
+      "default": "./dist/room/index.js"
     },
-    "./types/room": {
-      "types": "./dist/types/room.d.ts",
-      "default": "./dist/types/room.js"
+    "./socket": {
+      "types": "./dist/socket/index.d.ts",
+      "default": "./dist/socket/index.js"
+    },
+    "./user": {
+      "types": "./dist/user/index.d.ts",
+      "default": "./dist/user/index.js"
     }
   },
   "scripts": {
