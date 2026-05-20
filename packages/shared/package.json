@@ -1,0 +1,34 @@
+{
+  "name": "@syncstream/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./constants/socketEvents": {
+      "types": "./dist/constants/socketEvents.d.ts",
+      "default": "./dist/constants/socketEvents.js"
+    },
+    "./types/playback": {
+      "types": "./dist/types/playback.d.ts",
+      "default": "./dist/types/playback.js"
+    },
+    "./types/room": {
+      "types": "./dist/types/room.d.ts",
+      "default": "./dist/types/room.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --build",
+    "clean": "rimraf dist tsconfig.tsbuildinfo",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "rimraf": "^6.0.1"
+  }
+}
