@@ -2,6 +2,8 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
+type NodeEnv = 'development' | 'production' | 'test';
+
 function readEnv(name: string, fallback?: string): string {
   const value = process.env[name] ?? fallback;
 
@@ -12,13 +14,29 @@ function readEnv(name: string, fallback?: string): string {
   return value;
 }
 
-export const env = {
-  nodeEnv: readEnv('NODE_ENV', 'development'),
-  port: Number(readEnv('PORT', '4000')),
-  clientOrigin: readEnv('CLIENT_ORIGIN', 'http://localhost:5173'),
-  mongoDbUri: readEnv('MONGODB_URI', 'mongodb://localhost:27017/syncstream'),
-} as const;
+function readNumberEnv(name: string, fallback: string): number {
+  const value = Number(readEnv(name, fallback));
 
-if (Number.isNaN(env.port)) {
-  throw new Error('PORT must be a valid number');
+  if (Number.isNaN(value)) {
+    throw new Error(`${name} must be a valid number`);
+  }
+
+  return value;
 }
+
+function readNodeEnv(): NodeEnv {
+  const nodeEnv = readEnv('NODE_ENV', 'development');
+
+  if (!['development', 'production', 'test'].includes(nodeEnv)) {
+    throw new Error('NODE_ENV must be one of: development, production, test');
+  }
+
+  return nodeEnv as NodeEnv;
+}
+
+export const env = {
+  nodeEnv: readNodeEnv(),
+  port: readNumberEnv('PORT', '4000'),
+  clientUrl: readEnv('CLIENT_URL', 'http://localhost:5173'),
+  mongoDbUri: process.env.MONGODB_URI,
+} as const;

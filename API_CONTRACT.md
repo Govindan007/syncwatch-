@@ -1,7 +1,21 @@
 # API Contract
 
 Base URL:
-/api
+/api/v1
+
+---
+
+# Health
+
+## GET /health
+
+Check server availability.
+
+Response:
+{
+success: true,
+message: "Server running"
+}
 
 ---
 

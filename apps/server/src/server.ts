@@ -1,13 +1,10 @@
 import { createServer } from 'node:http';
 
 import { createApp } from './app.js';
-import { connectDatabase } from './config/database.js';
 import { env } from './config/env.js';
-import { createSocketServer } from './sockets/socketServer.js';
+import { createSocketServer } from './socket/socketServer.js';
 
-async function startServer() {
-  await connectDatabase();
-
+function startServer() {
   const app = createApp();
   const httpServer = createServer(app);
 
@@ -18,7 +15,4 @@ async function startServer() {
   });
 }
 
-startServer().catch((error: unknown) => {
-  console.error('Failed to start SyncStream server', error);
-  process.exit(1);
-});
+startServer();
